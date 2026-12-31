@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>13_3 Tech Shop — TikTok Coins, Game Recharge, AI Tools | WhatsApp 03186554027</title>
-<meta name="description" content="TikTok Coins Rs. 3.9/coin, PUBG UC, Free Fire Diamonds, Telegram Stars, AI Tools Pro Plans aur TikTok Video Promotion — order WhatsApp par: 03186554027.">
+<meta name="description" content="TikTok Coins 3,000 Coins = Rs. 10,000 se start, PUBG UC, Free Fire Diamonds, Telegram Stars, AI Tools Pro Plans aur TikTok Video Promotion — order WhatsApp par: 03186554027.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#070a12;--card:#111726;--card2:#161e33;--line:#232d47;--txt:#eef1f8;--mut:#9aa6bd;--gold:#ffd34d;--wa:#25d366;--acc:#6c5cff}
@@ -63,8 +63,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.7;margin-
   <div class="logo">13_3 <span>TECH SHOP</span></div>
   <p class="tag">TikTok Coins, Game Recharge, AI Tools Pro Plans aur TikTok Video Promotion — sab ek jagah. Order seedha WhatsApp par.</p>
   <div class="pills">
-    <span class="pill">TikTok Coins <b>Rs. 3.9/coin</b></span>
-    <span class="pill">Big Packs par <b>5% Cashback</b></span>
+    <span class="pill">TikTok Coins <b>3,000 = Rs. 10,000</b></span>
+    <span class="pill">30,000 Coins <b>Rs. 100,000</b></span>
     <span class="pill">AI Tools <b>Apne Account Par</b></span>
   </div>
   <a class="wa-big" href="https://wa.me/923186554027?text=Assalam%20o%20Alaikum!%20Mujhe%20order%20karna%20hai." target="_blank" rel="noopener">WhatsApp Par Order Karein<small>03186554027 — product chunein, hum rate aur delivery confirm karenge</small></a>
@@ -106,10 +106,9 @@ footer{text-align:center;color:var(--mut);font-size:13px;line-height:1.7;margin-
 var WA="https://wa.me/923186554027?text=";
 function ord(msg){return WA+encodeURIComponent(msg);}
 var PRODUCTS=[
-{id:"tiktok-coins",cat:"coins",icon:"♪",color:"linear-gradient(135deg,#25f4ee,#fe2c55)",name:"TikTok Coins",sub:"Apne TikTok account mein coins recharge",rate:"Rs. 3.9 / coin",
- note:"<b>Big Packs:</b> Rs. 3.70/coin + <b>5% cashback</b> (Rs. 5,000 ya zyada ke order par).",
- calc:{unit:3.9,label:"coins"},
- packs:[["1,450 Coins (Big Pack)","Rs. 5,000"],["2,835 Coins (Big Pack)","Rs. 10,000"],["5,676 Coins (Big Pack)","Rs. 20,000"],["14,189 Coins (Big Pack)","Rs. 50,000"],["28,378 Coins (Big Pack)","Rs. 100,000"]]},
+{id:"tiktok-coins",cat:"coins",icon:"♪",color:"linear-gradient(135deg,#25f4ee,#fe2c55)",name:"TikTok Coins",sub:"Apne TikTok account mein coins recharge",rate:"3,000 Coins = Rs. 10,000 se start",
+ note:"Chhote pack ke rate alag hain, WhatsApp par pooch lein: <b>03186554027</b>.",
+ packs:[["3,000 Coins","Rs. 10,000"],["6,000 Coins","Rs. 20,000"],["9,000 Coins","Rs. 30,000"],["12,000 Coins","Rs. 40,000"],["15,000 Coins","Rs. 50,000"],["30,000 Coins","Rs. 100,000"]]},
 {id:"telegram-stars",cat:"coins",icon:"★",color:"linear-gradient(135deg,#2aabee,#229ed9)",name:"Telegram Stars",sub:"Telegram account mein Stars",rate:"Rs. 6 / star",
  packs:[["100 Stars","Rs. 600"],["500 Stars","Rs. 3,000"],["1,000 Stars","Rs. 6,000"]]},
 {id:"facebook-stars",cat:"coins",icon:"f",color:"linear-gradient(135deg,#1877f2,#0d5bd6)",name:"Facebook Stars",sub:"Facebook page/profile ke liye Stars",rate:"Rs. 4.50 / star",
@@ -177,17 +176,6 @@ function cardHTML(p){
   return h;
 }
 grid.innerHTML=PRODUCTS.map(cardHTML).join("");
-/* TikTok coins calculator */
-(function(){
-  var inp=document.getElementById("calc-tiktok-coins"),tot=document.getElementById("tot-tiktok-coins"),btn=document.getElementById("ord-tiktok-coins");
-  function upd(){
-    var n=parseInt(inp.value,10); if(!n||n<1)n=0;
-    var price=Math.round(n*3.9);
-    tot.textContent="= Rs. "+price.toLocaleString("en-US");
-    btn.href=ord("Assalam o Alaikum! Mujhe TikTok Coins — "+n.toLocaleString("en-US")+" coins (Rs. "+price.toLocaleString("en-US")+") order karne hain.");
-  }
-  inp.addEventListener("input",upd); upd();
-})();
 /* Search + category filter */
 var curCat="all",q="";
 function apply(){
