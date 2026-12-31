@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salahudin798-debug.github.io/13-3-tech-shop/sitemap.xml
