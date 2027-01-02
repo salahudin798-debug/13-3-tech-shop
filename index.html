@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TikTok Coins, PUBG UC, Free Fire Diamonds Recharge Pakistan — Saste Rate Par | Coins Recharge Pakistan</title>
 <meta name="description" content="TikTok Coins, PUBG UC, Free Fire Diamonds, Telegram Stars, Poppo, Bigo, Chamet coins recharge Pakistan mein saste rate par. JazzCash / Easypaisa, WhatsApp order: 03186554027.">
-<meta name="keywords" content="TikTok Coins buy Pakistan, Free Fire diamond top up Pakistan, PUBG UC Pakistan, Telegram Stars buy, Poppo coins, Chamet diamonds, Xena coins, Hiya coins, IMO diamonds, AI Tools Pro Pakistan">
+<meta name="keywords" content="TikTok Coins buy Pakistan, PK Match Gifting Pakistan, TikTok LIVE gifting, Free Fire diamond top up Pakistan, PUBG UC Pakistan, Telegram Stars buy, Poppo coins, Chamet diamonds, Xena coins, Hiya coins, IMO diamonds, AI Tools Pro Pakistan">
 <meta property="og:title" content="13_3 Tech Shop — TikTok Coins, Free Fire Diamonds, PUBG UC Pakistan">
 <meta property="og:description" content="Game aur app top-up Pakistan mein saste rate par. Order WhatsApp: 03186554027">
 <meta property="og:type" content="website">
@@ -160,6 +160,7 @@ var PRODUCTS = [
   {id:"telegram-stars", cat:"social", name:"Telegram Stars", badge:"TG", logo:"https://cdn.simpleicons.org/telegram/white", color:"linear-gradient(135deg,#1c7ed6,#37b6ff)", idLabel:"Telegram username likhein", note:"Rs. 6 per star. Gift aur paid content ke liye.", packs:[[100,600],[500,3000],[1000,6000],[2500,15000]], unit:"Stars"},
   {id:"facebook-stars", cat:"social", name:"Facebook Stars", badge:"FB", logo:"https://cdn.simpleicons.org/facebook/white", color:"linear-gradient(135deg,#1450b4,#2f8bff)", idLabel:"Facebook profile / page naam likhein", note:"Rs. 4.50 per star, creators ko support karein.", packs:[[100,450],[500,2250],[1000,4500]], unit:"Stars"},
   {id:"tiktok-promo", cat:"social", name:"TikTok Video Promotion", badge:"TP", logo:"https://cdn.simpleicons.org/tiktok/white", color:"linear-gradient(135deg,#7b2ff7,#f107a3)", idLabel:"TikTok video / account link likhein", note:"Account, video aur LIVE promotion. Rate WhatsApp par poochein.", packs:null, unit:"Promotion"},
+  {id:"pk-match-gifting", cat:"social", name:"PK Match Gifting", badge:"PK", logo:"https://cdn.simpleicons.org/tiktok/white", color:"linear-gradient(135deg,#111,#b8860b)", idLabel:"TikTok LIVE link / username likhein", note:"PK match mein hum gift bhejein ge — 5,000 / 1 Lakh / 2 Lakh / 10 Lakh Coins. Pehle payment, phir gift. Rate WhatsApp par poochein.", packs:null, packOptions:["5,000 Coins","1 Lakh Coins","2 Lakh Coins","10 Lakh Coins"], orderNote:"Shart: Pehle payment, phir gift.", unit:"Coins"},
   {id:"free-fire", cat:"games", name:"Free Fire Diamonds", badge:"FF", logo:"https://www.google.com/s2/favicons?domain=ff.garena.com&sz=128", color:"linear-gradient(135deg,#e8590c,#ffb020)", idLabel:"Free Fire Player ID (UID) likhein", note:"Rs. 2 per diamond, sirf Player ID se top-up.", packs:[[100,200],[310,620],[520,1040],[1060,2120],[2180,4360]], unit:"Diamonds"},
   {id:"pubg-uc", cat:"games", name:"PUBG Mobile UC", badge:"PU", logo:"https://cdn.simpleicons.org/pubg/white", color:"linear-gradient(135deg,#8a6d1d,#f2c94c)", idLabel:"PUBG Player ID likhein", note:"UC top-up sirf Player ID se, password nahi chahiye.", packs:[[60,365],[300,1800],[600,3600],[1500,9000]], unit:"UC"},
   {id:"roblox", cat:"games", name:"Roblox Robux", badge:"RB", logo:"https://cdn.simpleicons.org/roblox/white", color:"linear-gradient(135deg,#c92a2a,#ff6b6b)", idLabel:"Roblox username likhein", note:"Rate WhatsApp par poochein.", packs:null, unit:"Robux"},
@@ -232,6 +233,13 @@ function openSheet(p){
       d.onclick=function(){selPack=i; var all=box.children; for(var j=0;j<all.length;j++)all[j].classList.toggle("sel",j===i); updateTotal();};
       box.appendChild(d);
     });
+  } else if(p.packOptions){
+    p.packOptions.forEach(function(label,i){
+      var d=document.createElement("button"); d.className="pack"+(i===0?" sel":"");
+      d.innerHTML="<b>"+label+"</b><span>Rate WhatsApp par</span>";
+      d.onclick=function(){selPack=i; var all=box.children; for(var j=0;j<all.length;j++)all[j].classList.toggle("sel",j===i); updateTotal();};
+      box.appendChild(d);
+    });
   } else {
     var d=document.createElement("div"); d.className="pack sel"; d.style.gridColumn="1/-1";
     d.innerHTML="<b>Rate WhatsApp par poochein</b><span>Pack aur price chat mein confirm hoga</span>";
@@ -252,11 +260,16 @@ function updateTotal(){
     lines.push("Pack: "+label+" — Rs. "+fmt(pk[1]));
     if(qty>1) lines.push("Quantity: "+qty);
     lines.push("Total: Rs. "+fmt(total));
+  } else if(cur.packOptions){
+    totalEl.textContent="Rate WhatsApp par";
+    lines.push("Pack: "+cur.packOptions[selPack]+" — Rate bata dein");
+    if(qty>1) lines.push("Quantity: "+qty);
   } else {
     totalEl.textContent="Rate WhatsApp par";
     lines.push("Pack: Rate bata dein");
     if(qty>1) lines.push("Quantity: "+qty);
   }
+  if(cur.orderNote) lines.push(cur.orderNote);
   lines.push("Meri ID: "+(uid||"(ID yahan likhein)"));
   orderEl.href="https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n"));
 }
